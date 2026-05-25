@@ -13,25 +13,31 @@ enum MachineStatus {
 }
 
 class Machine {
-  final String id;
-  final String brand;
-  final String model;
-  final int yearOfOrigin;
-  final String diameter;
-  final int gauge;
-  final double needleNumber;
-  final String origin;
-  final MachineStatus status;
+  final int id;
+  final int machineNumber;
+  final MachineStatus machineStatus;
+  final String machineBrand;
+  final String machineType;
+  final String machineTakeDownType;
+  final int machineDia;
+  final int machineGauge;
+  final int installationYear;
+  final String cylinderNeedleNumber;
+  final String? dialNeedleNumber;
+  final String? sinkerNumber;
 
   const Machine({
     required this.id,
-    required this.brand,
-    required this.model,
-    required this.yearOfOrigin,
-    required this.diameter,
-    required this.gauge,
-    required this.status,
-    required this.needleNumber,
-    required this.origin,
+    required this.machineNumber,
+    required this.machineStatus,
+    required this.machineBrand,
+    required this.machineType,
+    required this.machineTakeDownType,
+    required this.machineDia,
+    required this.machineGauge,
+    required this.installationYear,
+    required this.cylinderNeedleNumber,
+    this.dialNeedleNumber,
+    this.sinkerNumber
   });
 }

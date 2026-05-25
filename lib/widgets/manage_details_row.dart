@@ -3,7 +3,13 @@ import 'package:flutter/material.dart';
 class MangaDetailRow extends StatelessWidget {
   final String label;
   final String value;
-  const MangaDetailRow({super.key, required this.label, required this.value});
+  final Color? valueColor;
+  const MangaDetailRow({
+    super.key,
+    required this.label,
+    required this.value,
+    this.valueColor,
+  });
 
   @override
   Widget build(BuildContext context) {
@@ -29,8 +35,8 @@ class MangaDetailRow extends StatelessWidget {
           ),
           Text(
             value,
-            style: const TextStyle(
-              color: Colors.black,
+            style: TextStyle(
+              color: valueColor ?? Colors.black,
               fontSize: 14,
               fontWeight: FontWeight.w900,
             ),

@@ -15,7 +15,7 @@ class MangaMachineDialog extends StatelessWidget {
   });
 
   static const double _tailH = 34;
-  static const double bubbleW = 460;
+  static const double bubbleW = 600;
 
   @override
   Widget build(BuildContext context) {
@@ -71,7 +71,7 @@ class MangaMachineDialog extends StatelessWidget {
                                 borderRadius: BorderRadius.circular(4),
                               ),
                               child: Text(
-                                'MACHINE #${machine.id}',
+                                'MACHINE #${machine.machineNumber}',
                                 style: const TextStyle(
                                   color: Color(0xFFFFFDE7),
                                   fontSize: 12,
@@ -82,7 +82,7 @@ class MangaMachineDialog extends StatelessWidget {
                             ),
                             const SizedBox(height: 8),
                             Text(
-                              machine.brand,
+                              machine.machineBrand,
                               style: const TextStyle(
                                 color: Colors.black,
                                 fontSize: 22,
@@ -92,7 +92,7 @@ class MangaMachineDialog extends StatelessWidget {
                             ),
                             const SizedBox(height: 2),
                             Text(
-                              machine.model,
+                              machine.machineType,
                               style: const TextStyle(
                                 color: Color(0xFF555555),
                                 fontSize: 13,
@@ -100,7 +100,7 @@ class MangaMachineDialog extends StatelessWidget {
                               ),
                             ),
                             const SizedBox(height: 10),
-                            MangaStatusBadge(status: machine.status),
+                            MangaStatusBadge(status: machine.machineStatus),
                           ],
                         ),
                       ),
@@ -111,17 +111,27 @@ class MangaMachineDialog extends StatelessWidget {
                   const SizedBox(height: 12),
                   MangaDetailRow(
                     label: 'Installation Year',
-                    value: machine.yearOfOrigin.toString(),
+                    value: machine.installationYear.toString(),
                   ),
                   MangaDetailRow(
-                    label: 'Origin',
-                    value: machine.origin.toString(),
+                    label: 'Diameter',
+                    value: machine.machineDia.toString(),
                   ),
-                  MangaDetailRow(label: 'Diameter', value: machine.diameter),
-                  MangaDetailRow(label: 'Gauge', value: '${machine.gauge} G'),
                   MangaDetailRow(
-                    label: 'Needle Number',
-                    value: machine.needleNumber.toStringAsFixed(2),
+                    label: 'Gauge',
+                    value: '${machine.machineGauge} G',
+                  ),
+                  MangaDetailRow(
+                    label: 'Cylinder Needle Number',
+                    value: machine.cylinderNeedleNumber,
+                  ),
+                  MangaDetailRow(
+                    label: machine.machineType == 'SJ' ? 'Sinker Number' : machine.machineType == 'Fleece' ? 'Sinker Number' : 'Dial Needle Number',
+                    value: machine.machineType == 'SJ' ? machine.sinkerNumber.toString() : machine.machineType == 'Fleece' ? machine.sinkerNumber.toString() : machine.dialNeedleNumber.toString(),
+                  ),
+                  MangaDetailRow(
+                    label: 'Take Down Type',
+                    value: machine.machineTakeDownType,
                   ),
                   const SizedBox(height: 4),
                   Align(

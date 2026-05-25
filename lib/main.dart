@@ -1,6 +1,6 @@
+import 'package:epyllion_knitting_layout/pages/landing_page.dart';
 import 'package:flutter/material.dart';
 
-import 'pages/efl_floor.dart';
 import 'utils/colors.dart';
 
 void main() => runApp(const KnittingFloorApp());
@@ -14,7 +14,7 @@ class KnittingFloorApp extends StatelessWidget {
       title: 'Knitting Floor',
       debugShowCheckedModeBanner: false,
       theme: ThemeData.dark().copyWith(scaffoldBackgroundColor: AppColors.bg),
-      home: const EflFloor(),
+      home: const LandingPage(),
     );
   }
 }

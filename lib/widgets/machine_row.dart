@@ -1,6 +1,7 @@
 import 'package:epyllion_knitting_layout/utils/constrains.dart';
 import 'package:flutter/material.dart';
 
+import '../models/machine.dart';
 import '../utils/colors.dart';
 import 'machine.dart';
 
@@ -8,10 +9,30 @@ class MachineRow extends StatelessWidget {
   final List<String> ids;
   final double? forceWidth;
   final double? forceHeight;
-  const MachineRow({super.key, required this.ids, this.forceWidth, this.forceHeight});
+  final List<Machine> machines;
+  const MachineRow({
+    super.key,
+    required this.ids,
+    this.forceWidth,
+    this.forceHeight,
+    required this.machines,
+  });
 
   @override
   Widget build(BuildContext context) {
+    // Filter to only include machines that exist in the machines list
+    final validMachines = ids
+        .map((id) {
+          try {
+            return machines.firstWhere((m) => m.machineNumber.toString() == id);
+          } catch (e) {
+            return null;
+          }
+        })
+        .where((m) => m != null)
+        .cast<Machine>()
+        .toList();
+
     return Container(
       width: forceWidth,
       height: forceHeight,
@@ -28,7 +49,9 @@ class MachineRow extends StatelessWidget {
       child: Row(
         mainAxisSize: MainAxisSize.min,
         mainAxisAlignment: MainAxisAlignment.spaceBetween,
-        children: ids.map((id) => MachineWidget(id: id)).toList(),
+        children: validMachines
+            .map((machine) => MachineWidget(machine: machine))
+            .toList(),
       ),
     );
   }

@@ -7,8 +7,8 @@ import '../utils/constrains.dart';
 import 'manage_machine_dialog.dart';
 
 class MachineWidget extends StatefulWidget {
-  final String id;
-  const MachineWidget({super.key, required this.id});
+  final Machine machine;
+  const MachineWidget({super.key, required this.machine});
 
   @override
   State<MachineWidget> createState() => _MachineWidgetState();
@@ -16,38 +16,6 @@ class MachineWidget extends StatefulWidget {
 
 class _MachineWidgetState extends State<MachineWidget> {
   bool _hovered = false;
-
-  // ── SAMPLE DATA ──────────────────────────────────────────────────────────────
-  final List<Machine> _allMachines = List.generate(66, (i) {
-    const brands = ['Mayer & Cie', 'Fukuhara', 'Pailung', 'Terrot', 'Santoni'];
-    const models = ['MV4-3.2 II', 'V-LEC4BA', 'KSE-3F', 'I-3P 248'];
-    return Machine(
-      id: (i + 1).toString().padLeft(2, '0'),
-      brand: brands[i % brands.length],
-      model: models[i % models.length],
-      yearOfOrigin: 2013 + (i % 12),
-      diameter: '${28 + (i % 6) * 2}"',
-      gauge: 18 + (i % 6) * 4,
-      status: MachineStatus.values[i % 3],
-      needleNumber: const [
-        141.58,
-        153.40,
-        157.32,
-        163.44,
-        169.56,
-        175.68,
-      ][i % 6],
-      origin: const {
-        'Mayer & Cie': 'Germany',
-        'Fukuhara': 'Japan',
-        'Pailung': 'Taiwan',
-        'Terrot': 'Germany',
-        'Santoni': 'Italy',
-      }[brands[i % brands.length]]!,
-    );
-  });
-
-  Machine _machineById(String id) => _allMachines.firstWhere((m) => m.id == id);
 
   void _showMachineDialog(BuildContext context, Machine machine) {
     // Capture machine center x in global coordinates before dialog opens
@@ -91,8 +59,8 @@ class _MachineWidgetState extends State<MachineWidget> {
 
   @override
   Widget build(BuildContext context) {
-    final machine = _machineById(widget.id);
-    final c = machine.status.color;
+    final Machine machine = widget.machine;
+    final c = machine.machineStatus.color;
 
     return MouseRegion(
       cursor: SystemMouseCursors.click,
@@ -141,7 +109,7 @@ class _MachineWidgetState extends State<MachineWidget> {
               const SizedBox(height: 2),
               // Machine number — color = status
               Text(
-                machine.id,
+                machine.machineNumber.toString(),
                 style: TextStyle(
                   color: c,
                   fontSize: 11,
