@@ -3,6 +3,8 @@ import 'dart:ui';
 import 'package:epyllion_knitting_layout/pages/efl_floor.dart';
 import 'package:flutter/material.dart';
 
+import 'ekl_floor.dart';
+
 class LandingPage extends StatefulWidget {
   const LandingPage({super.key});
 
@@ -52,6 +54,8 @@ class _LandingPageState extends State<LandingPage> {
         pageBuilder: (context, animation, secondaryAnimation) {
           if (section.title == 'EFL Floor') {
             return FadeTransition(opacity: animation, child: EflFloor());
+          } else if (section.title == 'EKL Floor') {
+            return FadeTransition(opacity: animation, child: EklFloor());
           } else {
             return _FloorDetailPage(section: section);
           }
